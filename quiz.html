@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Missão Anti-Cyberbullying</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        text-align: center;
+        padding: 20px;
+    }
+    .quiz-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2980b9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2>🎮 Missão Anti-Cyberbullying</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="score"></p>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "Você vê um colega sendo zoado em um grupo online. O que faz?",
+        answers: ["Entro na brincadeira", "Ignoro", "Defendo a pessoa e denuncio"],
+        correct: 2
+    },
+    {
+        question: "Você recebe uma mensagem ofensiva. O que fazer?",
+        answers: ["Responder com ofensa", "Ignorar e bloquear", "Compartilhar"],
+        correct: 1
+    },
+    {
+        question: "Um amigo posta algo constrangedor. O que fazer?",
+        answers: ["Curtir", "Avisar que não é legal", "Compartilhar"],
+        correct: 1
+    },
+    {
+        question: "Você vê fake news sendo espalhada. O que faz?",
+        answers: ["Compartilha", "Verifica e alerta", "Ignora"],
+        correct: 1
+    },
+    {
+        question: "Alguém está sendo ameaçado online. O que fazer?",
+        answers: ["Não se envolver", "Ajudar a denunciar", "Postar prints"],
+        correct: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = quiz[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+    let answersHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        answersHTML += `<button onclick="checkAnswer(${index})">${answer}</button>`;
+    });
+
+    document.getElementById("answers").innerHTML = answersHTML;
+}
+
+function checkAnswer(index) {
+    if (index === quiz[currentQuestion].correct) {
+        score += 10;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < quiz.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    let result = "";
+
+    if (score >= 40) {
+        result = "🦸‍♂️ Defensor Digital!";
+    } else if (score >= 20) {
+        result = "👍 Consciente Online!";
+    } else {
+        result = "⚠️ Precisa melhorar!";
+    }
+
+    document.getElementById("quiz-container");
+    document.querySelector(".quiz-container").innerHTML = `
+        <h2>Resultado Final</h2>
+        <p>Você fez ${score} pontos</p>
+        <h3>${result}</h3>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
